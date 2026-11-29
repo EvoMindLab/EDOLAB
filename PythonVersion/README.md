@@ -4,7 +4,8 @@ The Python version of [EDOLAB](https://github.com/EvoMindLab/EDOLAB): an object-
 result storage, statistical analysis and plotting, two dynamic benchmark generators, and a library of published
 dynamic optimization algorithms.
 
-It is also the platform of the CEC 2027 Competition on Dynamic Optimization Problems; all competition experiments
+It is also the platform of the Competition on Dynamic Optimization Problems held at the 2027 IEEE Congress on
+Evolutionary Computation (IEEE CEC 2027); all competition experiments
 must be run on it. It is distributed under the same license as EDOLAB (GNU GPL v3).
 
 ## Contents
@@ -102,7 +103,8 @@ git checkout. See `apps/remote/README.md` for SSH servers and Docker.
 
 ## CEC 2027 Competition
 
-The competition folder `CEC2027_Competition/` sits next to this folder in the EDOLAB repository and runs on this
+The folder `CEC2027_Competition/`, for the Competition on Dynamic Optimization Problems at the 2027 IEEE Congress
+on Evolutionary Computation (IEEE CEC 2027), sits next to this folder in the EDOLAB repository and runs on this
 Python version: the 24 problem instances (F1–F12 on GMPB, P1–P12 on DynPORTAL) with fixed seeds, a runner that writes
 the files of a submission, an integrity check of the test problems, two example algorithms and a template. **The test
 problems must not be modified**; see [../CEC2027_Competition/README.md](../CEC2027_Competition/README.md).

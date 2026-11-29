@@ -1,6 +1,7 @@
 # CEC 2027 Competition on Dynamic Optimization Problems
 
-This folder is the competition edition of EDOLAB. It sits next to `PythonVersion/` in the EDOLAB repository and runs
+This folder serves the Competition on Dynamic Optimization Problems held at the 2027 IEEE Congress on Evolutionary
+Computation (IEEE CEC 2027). It is the competition edition of EDOLAB and sits next to `PythonVersion/` in the EDOLAB repository and runs
 on that Python version: it fixes the 24 problem instances, runs an algorithm on them with the official seeds and writes
 the files of a submission.
 

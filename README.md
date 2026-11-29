@@ -43,7 +43,7 @@ Modular structure with core components:
 ├── Utility/               # Helper functions
 ├── OctaveVersion/         # Octave supports
 ├── PythonVersion/         # Python version (pip-installable)
-├── CEC2027_Competition/   # CEC 2027 competition edition (runs on PythonVersion)
+├── CEC2027_Competition/   # IEEE CEC 2027 Competition on Dynamic Optimization Problems (runs on PythonVersion)
 ├── GUIMode.m              # GUI entry point
 └── CodeMode.m             # Script mode entry
 ```
@@ -289,10 +289,11 @@ See [PythonVersion/README.md](PythonVersion/README.md) for batch experiments, st
 algorithms.
 
 
-## CEC 2027 Competition
-`CEC2027_Competition/` holds the 24 problems F1–F12 (GMPB) and P1–P12 (DynPORTAL) of the CEC 2027 Competition on
-Dynamic Optimization Problems, a runner that writes the files of a submission, an integrity check of the test problems,
-two example algorithms and a template. It runs on `PythonVersion/`. **The test problems must not be modified.**
+## CEC 2027 Competition on Dynamic Optimization Problems
+`CEC2027_Competition/` serves the Competition on Dynamic Optimization Problems held at the 2027 IEEE Congress on
+Evolutionary Computation (IEEE CEC 2027). It holds the 24 test problems of the competition, F1–F12 (GMPB) and P1–P12
+(DynPORTAL), a runner that writes the files of a submission, an integrity check of the test problems, two example
+algorithms and a template. It runs on `PythonVersion/`. **The test problems must not be modified.**
 
 ```bash
 python -m pip install -e PythonVersion
