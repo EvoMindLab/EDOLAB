@@ -94,8 +94,8 @@ The full run performs 24 × 31 runs of 100 environments and writes `CEC2027_Comp
 
 | File | Content |
 |---|---|
-| `summary.sqlite`, `trend.sqlite` | the EDOLAB result bundle: one runset per instance (labelled F1 … P12) with the offline error `E_o` and the other metrics of every run, the mean current-error curve of every instance, and the record of the run (seeds, platform, digest of the protected-file manifest) under the meta key `cec2027` |
-| `results_table.tex` | best, worst, average, median and standard deviation of `E_o` per instance, in the layout of Table 2 |
+| `summary.sqlite`, `trend.sqlite` | the EDOLAB result bundle: one runset per instance (labelled F1 … P12) with the offline error `E_o`, the best error before change `E_bbc` and the other metrics of every run, the mean current-error curve of every instance, and the record of the run (seeds, platform, digest of the protected-file manifest) under the meta key `cec2027` |
+| `results_table.tex` | best, worst, average, median and standard deviation of `E_o` and `E_bbc` per instance, in the layout of Table 2 |
 
 The result bundle is the standard output of EDOLAB, so the platform's own tools read it, for example
 

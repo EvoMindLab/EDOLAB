@@ -11,10 +11,11 @@ Every instance is run 31 times with the fixed seeds of instances.py and the algo
 output folder ``<output-dir>/<Name>/`` (by default CEC2027_Competition/results/<Name>/) holds:
 
     summary.sqlite, trend.sqlite   the EDOLAB result bundle: one runset per instance (labelled F1 ... P12) with the
-                                   offline error E_o and the other metrics of every run, the mean current-error
-                                   curve of every instance, and the record of this run (meta key "cec2027")
-    results_table.tex              best, worst, average, median and standard deviation of E_o per instance, in the
-                                   layout of Table 2 of the call for participation
+                                   offline error E_o, the best error before change E_bbc and the other metrics of
+                                   every run, the mean current-error curve of every instance, and the record of this
+                                   run (meta key "cec2027")
+    results_table.tex              best, worst, average, median and standard deviation of E_o and E_bbc per instance,
+                                   in the layout of Table 2 of the call for participation
 
 The two .sqlite files are the submitted results. They are read by the analysis tools of the platform
 (python -m cli sa ..., python -m cli plot ...) and can be imported into the result library of the Relay console,
@@ -45,6 +46,7 @@ from CEC2027_Competition import verify
 from CEC2027_Competition.instances import (ALGORITHM_SEEDS, ENVIRONMENT_NUMBER, INSTANCES, PROBLEM_SEEDS,
                                            RUN_NUMBER)
 
+METRICS = {"E_o": "$E_{o}$", "E_bbc": r"$E_{\mathrm{bbc}}$"}  # the two ranked indicators and their LaTeX names
 STATISTICS = ("Best", "Worst", "Average", "Median", "Standard deviation")
 SMOKE_ENVIRONMENTS = 2
 SMOKE_RUNS = 2
@@ -69,8 +71,8 @@ def build_tasks(algorithm: str, names: list[str], runs: int, smoke: bool) -> lis
     return tasks
 
 
-def offline_errors(folder: Path) -> dict[str, np.ndarray]:
-    """E_o of every run in a result bundle, by instance label and in run order."""
+def run_errors(folder: Path, metric: str) -> dict[str, np.ndarray]:
+    """One indicator (E_o or E_bbc) of every run in a result bundle, by instance label and in run order."""
     connection = sqlite3.connect(f"file:{folder / SUMMARY_DB_NAME}?mode=ro", uri=True)
     try:
         rows = connection.execute(
@@ -79,9 +81,10 @@ def offline_errors(folder: Path) -> dict[str, np.ndarray]:
             from run_metric_values
             join runs on runs.id = run_metric_values.run_id
             join runsets on runsets.id = runs.runset_id
-            where run_metric_values.metric_name = 'E_o'
+            where run_metric_values.metric_name = ?
             order by runsets.id, runs.run_index
-            """
+            """,
+            (metric,),
         ).fetchall()
     finally:
         connection.close()
@@ -96,15 +99,21 @@ def statistics(values: np.ndarray) -> list[float]:
     return [float(np.min(values)), float(np.max(values)), float(np.mean(values)), float(np.median(values)), std]
 
 
-def latex_table(names: list[str], table: dict[str, list[float]]) -> str:
+def latex_table(names: list[str], tables: dict[str, dict[str, list[float]]]) -> str:
+    """Table 2: ``tables[metric][instance]`` holds the five statistics of that indicator."""
     lines = [r"\begin{tabular}{l*{12}{c}}", r"\toprule"]
     for prefix in ("F", "P"):
         block = [name for name in names if name.startswith(prefix)]
         if not block:
             continue
         lines += ["Parameter & " + " & ".join(block) + r"\\", r"\midrule"]
-        for index, label in enumerate(STATISTICS):
-            lines.append(label + " & " + " & ".join(f"{table[name][index]:.4g}" for name in block) + r"\\")
+        for position, (metric, symbol) in enumerate(METRICS.items()):
+            if position:
+                lines.append(r"\addlinespace")
+            lines.append(rf"\multicolumn{{{len(block) + 1}}}{{l}}{{{symbol}}}\\")
+            for index, label in enumerate(STATISTICS):
+                lines.append(label + " & " + " & ".join(f"{tables[metric][name][index]:.4g}" for name in block)
+                             + r"\\")
         lines.append(r"\midrule" if prefix == "F" and len(block) < len(names) else r"\bottomrule")
     lines.append(r"\end{tabular}")
     return "\n".join(lines) + "\n"
@@ -152,8 +161,8 @@ def main(argv: list[str] | None = None) -> int:
     started = time.time()
 
     def progress(result, completed, total):
-        print(f"[{completed}/{total}] {result.label} run {result.run_index}: E_o = {result.metrics['E_o']:.6g}",
-              flush=True)
+        print(f"[{completed}/{total}] {result.label} run {result.run_index}: E_o = {result.metrics['E_o']:.6g}, "
+              f"E_bbc = {result.metrics['E_bbc']:.6g}", flush=True)
 
     ExperimentRunner().run_batch_to_store(config, folder, progress)
 
@@ -178,9 +187,11 @@ def main(argv: list[str] | None = None) -> int:
         store.close()
     validate_result_bundle(folder, require_completed=True, expected_runs=runs * len(names))
 
-    errors = offline_errors(folder)
-    table = {name: statistics(errors[name]) for name in names}
-    (folder / TABLE_NAME).write_text(latex_table(names, table), encoding="utf-8")
+    tables = {}
+    for metric in METRICS:
+        errors = run_errors(folder, metric)
+        tables[metric] = {name: statistics(errors[name]) for name in names}
+    (folder / TABLE_NAME).write_text(latex_table(names, tables), encoding="utf-8")
     print(f"Wrote {folder}" + ("" if complete else " (not a complete submission)"))
     return 0
 
