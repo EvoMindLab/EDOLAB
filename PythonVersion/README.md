@@ -103,13 +103,13 @@ git checkout. See `apps/remote/README.md` for SSH servers and Docker.
 
 ## CEC 2027 Competition
 
-The folder `CEC2027_Competition/`, for the Competition on Dynamic Optimization Problems at the 2027 IEEE Congress
-on Evolutionary Computation (IEEE CEC 2027), sits next to this folder in the EDOLAB repository and runs on this
-Python version: the 24 problem instances (F1–F12 on GMPB, P1–P12 on DynPORTAL) with fixed seeds, a runner that writes
-the files of a submission, an integrity check of the test problems, two example algorithms and a template. **The test
-problems must not be modified**; see [../CEC2027_Competition/README.md](../CEC2027_Competition/README.md).
+The folder `Competition/CEC2027/` of the EDOLAB repository, for the Competition on Dynamic Optimization Problems at
+the 2027 IEEE Congress on Evolutionary Computation (IEEE CEC 2027), runs on this Python version: the 24 problem
+instances (F1–F12 on GMPB, P1–P12 on DynPORTAL) with fixed seeds, a runner that writes the files of a submission, an
+integrity check of the test problems, two example algorithms and a template. **The test problems must not be
+modified**; see [../Competition/CEC2027/README.md](../Competition/CEC2027/README.md).
 
 ```bash
 cd ..                                  # the root of the EDOLAB repository
-python -m CEC2027_Competition.run --algorithm Example_mQSO --smoke
+python -m Competition.CEC2027.run --algorithm Example_mQSO --smoke
 ```

@@ -1,21 +1,22 @@
 # CEC 2027 Competition on Dynamic Optimization Problems
 
 This folder serves the Competition on Dynamic Optimization Problems held at the 2027 IEEE Congress on Evolutionary
-Computation (IEEE CEC 2027). It is the competition edition of EDOLAB and sits next to `PythonVersion/` in the EDOLAB repository and runs
-on that Python version: it fixes the 24 problem instances, runs an algorithm on them with the official seeds and writes
-the files of a submission.
+Computation (IEEE CEC 2027). It is the competition edition of EDOLAB, in `Competition/CEC2027/` of the EDOLAB
+repository, and runs on the Python version in `PythonVersion/`: it fixes the 24 problem instances, runs an algorithm on
+them with the official seeds and writes the files of a submission.
 
 ```text
 EDOLAB/
 ├── PythonVersion/          the Python version of EDOLAB (platform, benchmarks, algorithms, Relay)
-└── CEC2027_Competition/    this folder
+└── Competition/
+    └── CEC2027/            this folder
 ```
 
 ## Do not modify the test problems
 
 > **Participants must not modify the protected files.** They are the platform core (`PythonVersion/core/`), the
 > benchmark generators GMPB (`PythonVersion/instances/problems/gmpb/`) and DynPORTAL
-> (`PythonVersion/instances/problems/dportal/`), the problem definitions (`CEC2027_Competition/instances.py`,
+> (`PythonVersion/instances/problems/dportal/`), the problem definitions (`Competition/CEC2027/instances.py`,
 > `problems.py`) and the competition scripts (`run.py`, `verify.py`, `registration.py`, `__init__.py`).
 
 Their SHA-256 digests are listed in `protected.sha256`. The competition runner checks them before every run and
@@ -23,7 +24,7 @@ refuses to start when any file differs; the digest of the manifest is written in
 organizers rerun submitted code on an unmodified copy. To check by hand:
 
 ```bash
-python -m CEC2027_Competition.verify
+python -m Competition.CEC2027.verify
 ```
 
 The problems are black boxes: an algorithm may use the dimension, the search range (`problem.bounds`) and the fitness
@@ -66,7 +67,7 @@ problem. Each problem is registered under its name, so it can be used directly, 
 ## Setting up
 
 Install the dependencies of the Python version once (Python 3.10 or later), then work from the root of the EDOLAB
-repository. The competition always uses the sibling `PythonVersion/` folder.
+repository. The competition always uses the `PythonVersion/` folder of the same repository.
 
 ```bash
 python -m pip install -e PythonVersion
@@ -86,11 +87,11 @@ python -m pip install -e PythonVersion
 From the root of the EDOLAB repository:
 
 ```bash
-python -m CEC2027_Competition.run --algorithm Example_mQSO --smoke                       # quick check
-python -m CEC2027_Competition.run --algorithm Example_mQSO --max-parallel-runs 8         # full run
+python -m Competition.CEC2027.run --algorithm Example_mQSO --smoke                       # quick check
+python -m Competition.CEC2027.run --algorithm Example_mQSO --max-parallel-runs 8         # full run
 ```
 
-The full run performs 24 × 31 runs of 100 environments and writes `CEC2027_Competition/results/<Name>/`:
+The full run performs 24 × 31 runs of 100 environments and writes `Competition/CEC2027/results/<Name>/`:
 
 | File | Content |
 |---|---|
@@ -100,8 +101,8 @@ The full run performs 24 × 31 runs of 100 environments and writes `CEC2027_Comp
 The result bundle is the standard output of EDOLAB, so the platform's own tools read it, for example
 
 ```bash
-python -m cli plot boxplot --result-dir CEC2027_Competition/results/Example_mQSO --plot-metric E_o
-python -m cli plot trend --result-dir CEC2027_Competition/results/Example_mQSO --plot-metric current_error
+python -m cli plot boxplot --result-dir Competition/CEC2027/results/Example_mQSO --plot-metric E_o
+python -m cli plot trend --result-dir Competition/CEC2027/results/Example_mQSO --plot-metric current_error
 ```
 
 from the root of the repository (the figures are written to `PythonVersion/results/plots/`), and the result library of the Relay console imports it to compare algorithms with the

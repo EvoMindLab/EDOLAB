@@ -4,11 +4,11 @@ PROTECTED FILE. Do not modify it.
 
 From the root of the EDOLAB repository:
 
-    python -m CEC2027_Competition.run --algorithm <Name> [--max-parallel-runs N] [--output-dir DIR]
-    python -m CEC2027_Competition.run --algorithm <Name> --smoke      # quick check, not a valid submission
+    python -m Competition.CEC2027.run --algorithm <Name> [--max-parallel-runs N] [--output-dir DIR]
+    python -m Competition.CEC2027.run --algorithm <Name> --smoke      # quick check, not a valid submission
 
 Every instance is run 31 times with the fixed seeds of instances.py and the algorithm's default parameters. The
-output folder ``<output-dir>/<Name>/`` (by default CEC2027_Competition/results/<Name>/) holds:
+output folder ``<output-dir>/<Name>/`` (by default Competition/CEC2027/results/<Name>/) holds:
 
     summary.sqlite, trend.sqlite   the EDOLAB result bundle: one runset per instance (labelled F1 ... P12) with the
                                    offline error E_o, the best error before change E_bbc and the other metrics of
@@ -36,14 +36,14 @@ from pathlib import Path
 
 import numpy as np
 
-import instances  # noqa: F401  (the platform's algorithms; the platform also imports CEC2027_Competition.algorithms)
+import instances  # noqa: F401  (the platform's algorithms; the platform also imports Competition.CEC2027.algorithms)
 from core.experiment.config import BatchExperimentConfig, ExperimentConfig
 from core.experiment.runner import ExperimentRunner
 from core.registry import algorithm_registry
 from core.result.store import SUMMARY_DB_NAME, TREND_DB_NAME, ResultStore
 from core.result.validation import validate_result_bundle
-from CEC2027_Competition import verify
-from CEC2027_Competition.instances import (ALGORITHM_SEEDS, ENVIRONMENT_NUMBER, INSTANCES, PROBLEM_SEEDS,
+from Competition.CEC2027 import verify
+from Competition.CEC2027.instances import (ALGORITHM_SEEDS, ENVIRONMENT_NUMBER, INSTANCES, PROBLEM_SEEDS,
                                            RUN_NUMBER)
 
 METRICS = {"E_o": "$E_{o}$", "E_bbc": r"$E_{\mathrm{bbc}}$"}  # the two ranked indicators and their LaTeX names
@@ -120,7 +120,7 @@ def latex_table(names: list[str], tables: dict[str, dict[str, list[float]]]) -> 
 
 
 def main(argv: list[str] | None = None) -> int:
-    parser = argparse.ArgumentParser(prog="python -m CEC2027_Competition.run", description=__doc__.split("\n\n")[0])
+    parser = argparse.ArgumentParser(prog="python -m Competition.CEC2027.run", description=__doc__.split("\n\n")[0])
     parser.add_argument("--algorithm", required=True, help="registry name of the algorithm")
     parser.add_argument("--max-parallel-runs", type=int, default=1, help="number of runs executed in parallel")
     parser.add_argument("--output-dir", type=Path, default=verify.COMPETITION_ROOT / "results")
