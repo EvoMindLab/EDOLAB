@@ -1,12 +1,12 @@
 """Template of a competition algorithm.
 
-Copy this folder to ``CEC2027_Competition/algorithms/<your_algorithm>/`` (a name without a leading underscore), then:
+Copy this folder to ``Competition/CEC2027/algorithms/<your_algorithm>/`` (a name without a leading underscore), then:
 
 1. Rename the class and give it a unique registry name below (it must not clash with ``python -m cli list``).
 2. Declare every parameter in ``parameter_specs()``. All 24 instances are run with these defaults; tuning them per
    instance is not allowed.
 3. Fill in ``initialize``, ``iterate`` and ``on_environment_change``.
-4. Check it quickly with ``python -m CEC2027_Competition.run --algorithm <Name> --smoke``.
+4. Check it quickly with ``python -m Competition.CEC2027.run --algorithm <Name> --smoke``.
 
 Rules that the platform relies on:
 

@@ -2,10 +2,10 @@
 
 Protected are the platform core, the two benchmark generators (GMPB and DynPORTAL) of the Python version of EDOLAB,
 and the instance definitions and scripts of this folder. Their SHA-256 digests are listed in protected.sha256 (platform
-files as ``PythonVersion/...``, files of this folder as ``CEC2027_Competition/...``). Line endings are normalized first,
+files as ``PythonVersion/...``, files of this folder as ``Competition/CEC2027/...``). Line endings are normalized first,
 so a checkout with Windows line endings verifies too.
 
-    python -m CEC2027_Competition.verify          (from the root of the EDOLAB repository)
+    python -m Competition.CEC2027.verify          (from the root of the EDOLAB repository)
 """
 
 from __future__ import annotations
@@ -38,7 +38,7 @@ def _python_files(root: Path, entries: tuple[str, ...]) -> list[str]:
 def protected_files(platform_root: Path = PLATFORM_ROOT, competition_root: Path = COMPETITION_ROOT) -> dict[str, Path]:
     """Manifest name -> file path of every protected file."""
     files = {f"PythonVersion/{name}": platform_root / name for name in _python_files(platform_root, PLATFORM_PROTECTED)}
-    files.update({f"CEC2027_Competition/{name}": competition_root / name
+    files.update({f"Competition/CEC2027/{name}": competition_root / name
                   for name in _python_files(competition_root, COMPETITION_PROTECTED)})
     return dict(sorted(files.items()))
 

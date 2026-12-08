@@ -2,9 +2,9 @@
 *.m~
 *.mlx~
 User_defined/
-Results/BatchRecords/*
-Results/StatisticalAnalysis/*
-Results/TaskDetailResults/*
+MATLABVersion/Results/BatchRecords/*
+MATLABVersion/Results/StatisticalAnalysis/*
+MATLABVersion/Results/TaskDetailResults/*
 .idea/
 .codex/
 .claude/
@@ -23,4 +23,4 @@ PythonVersion/results/
 # Tests are run before each release and are not part of the repository
 PythonVersion/tests/
 PythonVersion/apps/remote/frontend/tests/
-CEC2027_Competition/tests/
+Competition/CEC2027/tests/

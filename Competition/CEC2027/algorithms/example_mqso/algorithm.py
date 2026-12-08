@@ -29,7 +29,7 @@ from core.algorithm.operators import PSOOperator
 from core.parameters import ParameterSpec
 from core.registry import algorithm_registry
 from instances.algorithms.common import evaluate_
-from CEC2027_Competition.algorithms.example_mqso.state import MQSOSwarm
+from Competition.CEC2027.algorithms.example_mqso.state import MQSOSwarm
 
 
 @algorithm_registry.register("Example_mQSO")

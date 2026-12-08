@@ -18,7 +18,7 @@ from core.registry import problem_registry
 from instances.problems.dportal.problem import DPORTALProblem
 from instances.problems.gmpb.problem import GMPBProblem
 
-from CEC2027_Competition.instances import INSTANCES
+from Competition.CEC2027.instances import INSTANCES
 
 GENERATORS = {"GMPB": GMPBProblem, "DPORTAL": DPORTALProblem}
 
